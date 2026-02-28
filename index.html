@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Question</title>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: #0B1F3A;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+      position: relative;
+    }
+
+    #section1 { background-color: #0B1F3A; }
+    #section2 { background-color: #1B2A49; }
+    #section3 { background: linear-gradient(135deg, #1B2A49, #3A4A6D); }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #FF6B81;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #FF4B63;
+    }
+
+    .pop {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 3s ease-in forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0px); opacity:1; }
+      100% { transform: translateY(-150px); opacity:0; }
+    }
+
+    .follow-heart {
+      position: absolute;
+      font-size: 16px;
+      pointer-events: none;
+      color: #FF6B81;
+      animation: heartFade 2s forwards;
+    }
+
+    @keyframes heartFade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Section 1 -->
+<section id="section1">
+  <h1>I have something important to tell you… 😳</h1>
+  <button onclick="scrollToSection('section2')">Click here</button>
+</section>
+
+<!-- Section 2 -->
+<section id="section2">
+  <h1>Are you ready? 😌</h1>
+  <div>
+    <button onclick="scrollToSection('section3'); popYes();">Yes</button>
+    <button onclick="popNo()">No</button>
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section id="section3">
+  <h1>You're the only girl that I have ever wanted 😳</h1>
+  <p>May I be your girlfriend? 💌</p>
+  <div>
+    <button onclick="popYes()">Yes</button>
+    <button onclick="popNo()">No</button>
+  </div>
+</section>
+
+<script>
+  // Smooth scroll function
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Pop animation for Yes
+  function popYes() {
+    const emojis = ['💖','😻','😊','😸','💗','✨'];
+    for(let i=0; i<20; i++){
+      const pop = document.createElement('div');
+      pop.className = 'pop';
+      pop.style.left = Math.random() * window.innerWidth + 'px';
+      pop.style.top = Math.random() * window.innerHeight + 'px';
+      pop.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 3000);
+    }
+  }
+
+  // Pop animation for No
+  function popNo() {
+    for(let i=0; i<10; i++){
+      const pop = document.createElement('div');
+      pop.className = 'pop';
+      pop.style.left = Math.random() * window.innerWidth + 'px';
+      pop.style.top = Math.random() * window.innerHeight + 'px';
+      pop.innerText = '💔';
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 3000);
+    }
+  }
+
+  // Hearts follow mouse
+  document.addEventListener('mousemove', function(e){
+    const heart = document.createElement('div');
+    heart.className = 'follow-heart';
+    heart.style.left = e.pageX + 'px';
+    heart.style.top = e.pageY + 'px';
+    heart.innerText = '💖';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  });
+</script>
+
+</body>
+</html>
